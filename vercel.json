@@ -7,6 +7,8 @@
     { "source": "/dashboard", "destination": "/index.html" },
     { "source": "/dashboard/:page", "destination": "/index.html" },
     { "source": "/dashboard/:page/:action", "destination": "/index.html" },
+    { "source": "/applicants", "destination": "/index.html" },
+    { "source": "/applicants/:id", "destination": "/index.html" },
     { "source": "/employees", "destination": "/index.html" },
     { "source": "/employees/:id", "destination": "/index.html" },
     { "source": "/workspace", "destination": "/index.html" },
