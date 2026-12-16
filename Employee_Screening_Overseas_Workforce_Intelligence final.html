@@ -353,15 +353,16 @@ const PHK=PHD.map(d=>d[0]);
    To use a real face-recognition backend instead, set FACE_CFG.endpoint. Contract:
    POST {selfie:<dataURL>, document_face:<dataURL>, document_type:'aadhaar'|'pan'|'passport'|...}  ->  {score: 0..100}
    (face extraction from the document still runs in the browser). */
-const FACE_CFG={endpoint:'',apiKey:'',threshold:70};
+const FACE_CFG={endpoint:'',apiKey:'',threshold:50};
 const FA_URL='https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.12/',DESC=new Map();let FAPI=null,FMT=0;
 function loadFace(){return FAPI||(FAPI=new Promise((ok,no)=>{const fail=()=>{FAPI=null;no(new Error('The face engine could not be loaded. Check your internet connection and try again.'))};const e=document.createElement('script');e.src=FA_URL+'dist/face-api.js';e.onerror=fail;e.onload=async()=>{try{const u=FA_URL+'model/';await Promise.all([faceapi.nets.ssdMobilenetv1.loadFromUri(u),faceapi.nets.faceLandmark68Net.loadFromUri(u),faceapi.nets.faceRecognitionNet.loadFromUri(u)]);ok(faceapi)}catch(x){fail()}};document.head.appendChild(e)}))}
 const loadImg=u=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>no(new Error('The image could not be read.'));i.src=u});
 /* finds the largest face in an image; returns its 128-d descriptor and a square crop of just the face, or null when no face is found */
 function describe(src){if(DESC.has(src))return DESC.get(src);const p=(async()=>{const fa=await loadFace(),im=await loadImg(src);let r;try{r=await fa.detectAllFaces(im,new fa.SsdMobilenetv1Options({minConfidence:.3})).withFaceLandmarks().withFaceDescriptors()}catch(e){throw new Error('Face detection failed on this image.')}
 if(!r.length)return null;const g=r.sort((a,c)=>c.detection.box.area-a.detection.box.area)[0],bx=g.detection.box,z=Math.max(bx.width,bx.height)*1.7,x=Math.max(0,bx.x+bx.width/2-z/2),y=Math.max(0,bx.y+bx.height/2-z/2),w=Math.min(im.width-x,z),h=Math.min(im.height-y,z),c=document.createElement('canvas');c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h));c.getContext('2d').drawImage(im,x,y,w,h,0,0,c.width,c.height);return{d:g.descriptor,crop:c.toDataURL('image/jpeg',.9)}})();DESC.set(src,p);p.catch(()=>DESC.delete(src));return p}
-/* descriptor distance -> 0..100 score. Distance 0.5 maps to 70 (the match threshold), 1.0 and above maps to 0 */
+/* descriptor distance -> 0..100 score. Distance 0.5 maps to 70 on the bar; >50% is treated as a match in the UI */
 const d2p=d=>Math.round(Math.max(0,Math.min(100,d<=.5?100-d*60:70-(d-.5)*140)));
+function faceMatchOk(pct){return pct>FACE_CFG.threshold}
 async function viaApi(selfie,docFace,type){const r=await fetch(FACE_CFG.endpoint,{method:'POST',headers:Object.assign({'Content-Type':'application/json'},FACE_CFG.apiKey?{Authorization:'Bearer '+FACE_CFG.apiKey}:{}),body:JSON.stringify({selfie,document_face:docFace,document_type:type})});if(!r.ok)throw new Error('The face API returned an error ('+r.status+').');const j=await r.json();if(typeof j.score!=='number')throw new Error('The face API did not return a score.');return Math.round(j.score)}
 const docSrc=k=>{const f=FILES[k];return f&&(f.type&&f.type.startsWith('image')?f.url:f.thumb)};
 async function faceCrop(k){const f=FILES[k],src=docSrc(k);if(!f||!PHK.includes(k)||!src)return;f.fx='run';f.ferr='';f.face='';f.fd=null;
@@ -376,12 +377,12 @@ if(f.fx!=='ok')return FM[k]={st:'err',err:f.ferr||'The face photograph could not
 if(!S)return FM[k]={st:'none'};
 if(!sd)return FM[k]={st:'err',err:'No face was detected in the selfie, so no comparison was made.'};
 const pct=FACE_CFG.endpoint?await viaApi(S,f.face,k):d2p(faceapi.euclideanDistance(sd.d,f.fd));
-return FM[k]={st:'ok',pct,ok:pct>=FACE_CFG.threshold}}catch(e){return FM[k]={st:'err',err:e.message}}}
+return FM[k]={st:'ok',pct,ok:faceMatchOk(pct)}}catch(e){return FM[k]={st:'err',err:e.message}}}
 async function matchAll(){const t=++FMT,S=selfieSrc(),ks=PHD.map(d=>d[0]).filter(k=>FILES[k]);FM={};ks.forEach(k=>FM[k]={st:'run'});FM.self={st:S?'run':'none'};render();
 let sd=null;if(S){try{sd=await describe(S);FM.self=sd?{st:'ok'}:{st:'err',err:'No face was detected in your selfie. Retake it in Face biometrics.'}}catch(e){FM.self={st:'err',err:e.message}}}
 await Promise.all(ks.map(async k=>{const r=await matchDoc(k,S,sd);if(t===FMT&&view=='cand'&&cur==4)render();return r}));if(t===FMT&&view=='cand'&&cur==4)render()}
 async function selfieMatch(){try{if(FACE_CFG.endpoint)FB.score=await viaApi(FB.reg,FB.ver,'selfie');else{const [x,y]=await Promise.all([describe(FB.reg),describe(FB.ver)]);if(!x||!y)throw new Error('No face was detected in the '+(!x?'registration':'verification')+' selfie.');FB.score=d2p(faceapi.euclideanDistance(x.d,y.d))}FB.sst='ok'}catch(e){FB.sst='err';FB.serr=e.message}if(view=='cand')render()}
-function pcard(img,t,d,st,pct){const ic={ok:['g','✓'],bad:['r','✕'],err:['w','!'],run:['w','…']}[st],bar=pct!=null&&(st=='ok'||st=='bad');
+function pcard(img,t,d,st,pct){const vis=pct!=null&&(st=='ok'||st=='bad')?(faceMatchOk(pct)?'ok':'bad'):st;const ic={ok:['g','✓'],bad:['r','✕'],err:['w','!'],run:['w','…']}[vis],bar=pct!=null&&(vis=='ok'||vis=='bad');
 return `<div class="pm"><div class="pmt">${img}${ic?`<span class="pmi ${ic[0]}">${ic[1]}</span>`:''}</div><div class="pmn">${t}</div><div class="pmd">${d}</div>${bar?`<div class="pmb"><span>Low</span><i><b class="${ic[0]}" style="width:${pct}%"></b></i><span>High</span></div><div class="pmp">${pct}%</div>`:''}</div>`}
 function photoCards(){const self=selfieSrc(),S=FM.self||{st:self?'run':'none'},ds=PHD.filter(d=>FILES[d[0]]),rs=ds.map(d=>FM[d[0]]||{st:'run'}),done=rs.filter(r=>r.st=='ok'),bad=ds.filter(d=>FM[d[0]]&&FM[d[0]].st=='ok'&&!FM[d[0]].ok);let sst,sd;
 if(!self){sst=null;sd='Selfie not taken yet'}
@@ -394,7 +395,7 @@ else if(rs.some(r=>r.st=='err')){sst='err';sd='Some documents could not be compa
 else{sst='ok';sd='Selfie matches all document photos'}
 const selfImg=self?`<img src="${self}" alt="">`:`<div class="pmf">${DI.face}<span>No selfie</span></div>`;
 return `<p class="mu">Only the face photograph found on each document is compared with the selfie.</p><div class="pmg row">${pcard(selfImg,'Selfie',sd,sst,null)}${ds.map(d=>{const k=d[0],f=FILES[k],r=FM[k]||{st:'run'};let st,desc,pct=null;
-if(r.st=='ok'){st=r.ok?'ok':'bad';pct=r.pct;desc=d[2]+' photo '+(r.ok?'matches':'does not match')+' the selfie'}
+if(r.st=='ok'){pct=r.pct;const pass=faceMatchOk(pct);st=pass?'ok':'bad';desc=d[2]+' photo '+(pass?'matches':'does not match')+' the selfie'}
 else if(r.st=='err'){st='err';desc=esc(r.err)}
 else if(r.st=='none'){st=null;desc='Take your selfie in Face biometrics to compare.'}
 else{st='run';desc='Extracting and comparing the face…'}
