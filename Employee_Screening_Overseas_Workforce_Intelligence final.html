@@ -12,10 +12,12 @@
 body{margin:0;font-family:"Century Gothic",CenturyGothic,AppleGothic,sans-serif;background:var(--bg);color:var(--tx);line-height:1.45;font-size:clamp(14px,3.6vw,16px);overflow-x:hidden}
 img,video,canvas,svg{max-width:100%;height:auto}
 button,.pr,.sb,.ar,.tb,.rd,.drop,input,select,textarea{font-family:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-.top{position:sticky;top:0;z-index:7;min-height:clamp(52px,12vw,60px);background:var(--g);color:#fff;padding:clamp(8px,2vw,10px) clamp(10px,3vw,18px);display:flex;align-items:center;gap:clamp(8px,2vw,12px)}
-.top b{font-size:clamp(14px,4.2vw,21px);line-height:1.15;font-weight:700;display:flex;align-items:center;min-width:0;overflow-wrap:anywhere}.top i{width:1px;height:clamp(24px,7vw,34px);background:#fff8;flex:none}.top .rt{margin-left:auto;font-size:clamp(11px,3vw,13px);white-space:nowrap}
-.lg{display:inline-flex;flex:none}.lg img{height:clamp(28px,8vw,40px);width:auto;display:block}
-.qc{min-height:min(540px,70dvh);display:flex;flex-direction:column}.qc .bar{margin-top:auto;padding-top:16px}.lsel{width:auto;max-width:100%;padding:5px 12px;border-radius:99px;background:#0e3b23;color:#fff;border:0;font-size:clamp(12px,3vw,13px);min-height:var(--tap)}.pw{position:fixed;right:max(10px,env(safe-area-inset-right));bottom:max(8px,env(safe-area-inset-bottom));z-index:6;padding:0;pointer-events:none}.pw img{height:clamp(18px,5vw,24px)}@media (prefers-color-scheme:dark){.pw img{filter:brightness(0) invert(1)}}
+.top{position:sticky;top:0;z-index:7;height:52px;min-height:52px;max-height:52px;background:var(--g);color:#fff;padding:0 12px;display:flex;align-items:center;gap:10px;flex-wrap:nowrap;box-sizing:border-box}
+.top b{font-size:clamp(13px,3.4vw,17px);line-height:1.15;font-weight:700;display:block;min-width:0;flex:1 1 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.top i{width:1px;height:22px;background:#fff8;flex:none}
+.top .rt{margin-left:auto;font-size:12px;white-space:nowrap;display:flex;align-items:center;gap:8px;flex:none}
+.lg{display:inline-flex;align-items:center;flex:none;height:100%}.lg img{height:28px;width:auto;max-width:120px;object-fit:contain;display:block}
+.top .lsel{min-height:32px;height:32px;padding:0 10px;font-size:12px;line-height:1}
+.qc{min-height:min(540px,70dvh);display:flex;flex-direction:column}.qc .bar{margin-top:auto;padding-top:16px}.lsel{width:auto;max-width:100%;padding:5px 12px;border-radius:99px;background:#0e3b23;color:#fff;border:0;font-size:clamp(12px,3vw,13px);min-height:32px}.pw{position:fixed;right:max(10px,env(safe-area-inset-right));bottom:max(8px,env(safe-area-inset-bottom));z-index:6;padding:0;pointer-events:none}.pw img{height:clamp(18px,5vw,24px)}@media (prefers-color-scheme:dark){.pw img{filter:brightness(0) invert(1)}}
 main{max-width:760px;margin:0 auto;padding:var(--pad-y) var(--pad-x) calc(60px + env(safe-area-inset-bottom,0px));width:100%}
 .card{background:var(--card);border:1px solid var(--bd);border-radius:var(--radius);padding:clamp(14px,3.5vw,20px);margin-bottom:clamp(10px,2.5vw,14px);transition:transform var(--dur) var(--ease),box-shadow var(--dur) var(--ease),border-color var(--dur) var(--ease)}
 h2{margin:0 0 4px;font-size:clamp(17px,4.5vw,19px)}h3{margin:14px 0 8px;font-size:clamp(14px,3.8vw,15px)}.mu{color:var(--mu);font-size:clamp(12px,3.2vw,13px)}
@@ -32,7 +34,7 @@ input[type=radio],input[type=checkbox]{width:auto;min-height:0;min-width:18px;mi
 .bar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:18px;flex-wrap:wrap}
 .ar{width:var(--tap);height:var(--tap);border-radius:50%;border:2px solid var(--g);background:var(--card);color:var(--g);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;flex:none;transition:background var(--dur) var(--ease),transform var(--dur) var(--ease)}
 .ar:hover{background:var(--sf)}.ar:active{transform:scale(.96)}
-.pg{position:sticky;top:clamp(52px,12vw,60px);z-index:6;background:var(--bg);margin:calc(var(--pad-y) * -1) 0 12px;padding:12px 0 6px;transition:top var(--dur) var(--ease)}.pgh{display:flex;justify-content:space-between;font-size:clamp(11px,3vw,12px);color:var(--mu)}.pgh b{color:var(--tx)}
+.pg{position:sticky;top:52px;z-index:6;background:var(--bg);margin:calc(var(--pad-y) * -1) 0 12px;padding:12px 0 6px;transition:top var(--dur) var(--ease)}.pgh{display:flex;justify-content:space-between;font-size:clamp(11px,3vw,12px);color:var(--mu)}.pgh b{color:var(--tx)}
 .trk{height:7px;background:var(--bd);border-radius:9px;overflow:hidden;margin:4px 0 10px}.trk i{display:block;height:100%;background:linear-gradient(90deg,var(--g),#7fd6a0);transition:width .45s var(--ease)}
 .stp{display:flex;justify-content:space-between;gap:4px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}.stp::-webkit-scrollbar{display:none}.st{flex:1 0 clamp(56px,16vw,64px);text-align:center;font-size:clamp(10px,2.8vw,11px);color:var(--mu);transition:color var(--dur) var(--ease)}
 .st b{display:flex;margin:0 auto 3px;width:clamp(22px,6vw,24px);height:clamp(22px,6vw,24px);border-radius:50%;background:var(--bd);color:var(--mu);align-items:center;justify-content:center;font-size:clamp(10px,2.8vw,11px);transition:background var(--dur) var(--ease),color var(--dur) var(--ease),transform var(--dur) var(--ease)}
@@ -80,10 +82,12 @@ pre{background:var(--sf);padding:10px;border-radius:8px;font-size:clamp(11px,3vw
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 @keyframes riseIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @media (max-width:700px){
-.top{gap:8px;padding:8px 12px}
-.top b{font-size:clamp(13px,3.8vw,15px)}
+.top{height:48px;min-height:48px;max-height:48px;gap:8px;padding:0 10px}
+.top b{font-size:13px}
 .top .rt{font-size:11px}
-.lg img{height:28px}
+.lg img{height:24px;max-width:100px}
+.top .lsel{min-height:28px;height:28px;padding:0 8px;font-size:11px}
+.pg{top:48px}
 .dash{grid-template-columns:1fr}
 .sd{flex-direction:row;align-items:center;flex-wrap:wrap;gap:6px;padding:10px;position:sticky;top:0;z-index:8}
 .sd button{flex:1 1 auto;text-align:center;padding:10px 12px}
@@ -110,10 +114,11 @@ pre{background:var(--sf);padding:10px;border-radius:8px;font-size:clamp(11px,3vw
 .cbox{width:min(100%,86vw)}
 }
 @media (max-width:480px){
-.top{flex-wrap:wrap;row-gap:6px}
+.top{flex-wrap:nowrap;height:48px;min-height:48px;max-height:48px}
 .top i{display:none}
-.top b{white-space:normal;line-height:1.2;flex:1 1 140px}
-.top .rt{margin-left:auto}
+.top b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1 1 auto;min-width:0}
+.top .rt{margin-left:auto;flex:none}
+.pg{top:48px}
 .st{width:56px;max-width:56px;font-size:0;line-height:0}
 .st b{font-size:11px;line-height:1;margin-bottom:0}
 .card{padding:14px}
@@ -166,6 +171,43 @@ const IC={o:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke=
 let FM={},CT=0,CO=0,LANG='en',view='login',cur=0,qi=0,LG={email:'',pw:'',ok:true,show:false},P={},cam=null,loc=null,D,FILES,V,SC,A,FB,ERR={},GC={},modal=null,flash='',gret='cand';
 function fresh(){clearTimeout(CT);CO=0;GC={};FM={};D={cc:'IN +91',country:'India'};FILES={};V={};SC={aadhaar:'ok',pan:'ok'};A={};FB={tab:'reg'};ERR={};cur=0;qi=0}
 fresh();
+
+const INV_KEY='owi_invites', PROG_KEY='owi_prog_';
+function unb64u(s){s=String(s||'').replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';try{return decodeURIComponent(escape(atob(s)))}catch(e){return ''}}
+function screeningToken(){const m=location.pathname.match(/\/screening\/([^/?#]+)/);return m?decodeURIComponent(m[1]):(new URLSearchParams(location.search).get('t')||'')}
+function loadInvites(){try{return JSON.parse(localStorage.getItem(INV_KEY)||'{}')}catch(e){return {}}}
+function saveInvites(m){try{localStorage.setItem(INV_KEY,JSON.stringify(m))}catch(e){}}
+let INV=null, INV_ERR='';
+function resolveInvite(){
+  const token=screeningToken();
+  if(!token){INV_ERR='This screening link is missing. Open the unique invite link sent by your agency.';return}
+  const hash=token.split('.')[0];
+  let rec=loadInvites()[hash];
+  const rest=token.slice(hash.length+1);
+  if(!rec&&rest){try{rec=JSON.parse(unb64u(rest))}catch(e){rec=null}}
+  if(!rec||rec.h&&rec.h!==hash){INV_ERR='This screening link is invalid or expired. Ask your agency for a new invite.';return}
+  const m=loadInvites();m[hash]=rec;saveInvites(m);INV=rec;
+  try{
+    const saved=JSON.parse(sessionStorage.getItem(PROG_KEY+hash)||'null');
+    if(saved&&saved.D){D=saved.D;FILES=saved.FILES||FILES;A=saved.A||A;cur=saved.cur||0;qi=saved.qi||0;view=saved.view||'login';LG=Object.assign(LG,saved.LG||{});if(saved.GC)GC=saved.GC;if(saved.gret)gret=saved.gret}
+    else{
+      D.name=rec.n||'';D.email=rec.em&&rec.em!=='—'?rec.em:'';D.mob=rec.mob||'';D.cc=rec.cc||'IN +91';D.country=rec.country||'India';D.state=rec.state||'';D.dist=rec.dist||'';D.city=rec.city||'';D.addr=rec.addr||'';D.pin=rec.pin||'';D.trade=rec.t||'';D.exp=rec.exp||'';
+      LG.email=D.email||'';
+    }
+  }catch(e){}
+}
+function saveProg(){if(!INV)return;try{sessionStorage.setItem(PROG_KEY+INV.h,JSON.stringify({D,FILES,A,cur,qi,view,GC,gret,LG:{email:LG.email,ok:LG.ok}}))}catch(e){}}
+const SCR_STEPS=['details','resume','documents','face','check','questions'];
+let screenLock=0,screenBoot=0;
+function normPath(p){p=String(p||'/').split('?')[0].split('#')[0];if(p.length>1)p=p.replace(/\/+$/,'');return p||'/'}
+function rawScreenToken(){const m=location.pathname.match(/^\/screening\/([^/]+)/);return m?decodeURIComponent(m[1]):screeningToken()}
+function screenStep(){const m=location.pathname.match(/^\/screening\/[^/]+\/([^/]+)/);return m?decodeURIComponent(m[1]):''}
+function screenPath(){const token=rawScreenToken();if(!token)return normPath(location.pathname)=='/screening.html'?'/screening':normPath(location.pathname);const base='/screening/'+token;if(!INV)return base;if(view=='gencv')return base+'/cv';if(view!='cand')return base;if(cur>=6)return base+'/submitted';return base+'/'+(SCR_STEPS[cur]||'details')}
+function applyScreenRoute(){if(!INV)return;if(view!='cand'&&view!='gencv')return;const step=screenStep();if(step=='cv'){view='gencv';gret='cand';ensureGC();return}view='cand';if(step=='submitted'){cur=6;return}const i=SCR_STEPS.indexOf(step);if(i>=0)cur=i}
+function syncScreenRoute(){if(!INV)return;const want=screenPath(),now=normPath(location.pathname);if(now==want)return;if(screenBoot||now=='/screening.html'||now=='/screening')history.replaceState({scr:1},'',want);else history.pushState({scr:1},'',want)}
+function invalidInviteV(){return `<main><div class="card" style="max-width:440px;margin:6vh auto;text-align:center"><h2>Invite not available</h2><p class="mu">${esc(INV_ERR||'This screening link is not valid.')}</p></div></main>`}
+resolveInvite();
+
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const tag=(t,c)=>`<span class="tag ${c||''}">${t}</span>`,fmt=a=>(+a[0]||0)+' yrs '+(+a[1]||0)+' mths';
 const opt=(l,v)=>l.map(x=>`<option value="${x}" ${x==v?'selected':''}>${x}</option>`).join('');
@@ -184,19 +226,23 @@ el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);
 if(!window.__camResizeBound){window.__camResizeBound=1;window.addEventListener('resize',()=>{if(!CAM_POS)return;const el2=document.querySelector('.cam');if(!el2)return;const p=clampCam(CAM_POS.x,CAM_POS.y,el2);CAM_POS=p;applyCamPos(el2)},{passive:true})}}
 
 function render(){let h='';
-if(view=='login')h=hdr()+loginV()+pw();
+if(INV_ERR||!INV)h=hdr()+invalidInviteV()+pw();
+else if(view=='login')h=hdr()+loginV()+pw();
 else if(view=='gencv')h=hdr('<a style="color:#fff;cursor:pointer" onclick="view=\''+gret+'\';render()">Close</a>')+`<main>${genV()}</main>`+pw();
 else h=hdr()+`<main>${prog()}${cur<6?JV[cur]():resV()}</main>`+(cam&&view=='cand'?`<div class="cam" title="Drag to move"><video data-cam autoplay muted playsinline></video><span>● Camera ON</span></div>`:'')+pw();
-if(FULL)h+=fullV();$('#app').innerHTML=h;document.querySelectorAll('video[data-cam]').forEach(v=>{if(cam&&v.srcObject!==cam)v.srcObject=cam});applyCamPos(document.querySelector('.cam'));bindCamDrag();updQ();tr()}
+if(FULL)h+=fullV();$('#app').innerHTML=h;if(!screenLock)syncScreenRoute();saveProg();document.querySelectorAll('video[data-cam]').forEach(v=>{if(cam&&v.srcObject!==cam)v.srcObject=cam});applyCamPos(document.querySelector('.cam'));bindCamDrag();updQ();tr()}
 function prog(){const p=Math.round(cur/6*100);return `<div class="pg"><div class="pgh"><span>Your progress</span><b>${p}% complete</b></div><div class="trk"><i style="width:${p}%"></i></div><div class="stp">${ST.map((s,i)=>`<div class="st ${i<cur?'dn':i==cur?'on':''}"><b>${i<cur?'✓':i+1}</b>${s}</div>`).join('')}</div></div>`}
 /* LOGIN */
 function loginV(){return `<main><div class="card" style="max-width:440px;margin:6vh auto"><h2>Sign in</h2>
+<p class="mu">Screening for <b>${esc(INV&&INV.n||'this candidate')}</b>${INV&&INV.id?` · ${esc(INV.id)}`:''}. This link works only for this employee.</p>
 <label class="l">Email address</label><input type="email" placeholder="you@agency.com" value="${esc(LG.email)}" oninput="LG.email=this.value">
 <label class="l">Password</label><div class="pwf"><input id="pw" type="${LG.show?'text':'password'}" placeholder="Enter your password" value="${esc(LG.pw)}" oninput="LG.pw=this.value"><button type="button" aria-label="Show or hide password" onclick="LG.show=!LG.show;render()">${LG.show?IC.o:IC.e}</button></div>
+${LG.err?`<div class="er">${esc(LG.err)}</div>`:''}
 <div class="note" style="margin-top:14px">We review browser activity and digital signals for fraud and screening behaviour. We use your application, resume, identity documents and face snapshots. The camera and microphone stay on, but no video or audio is recorded. Location is checked only when required.</div>
 <label style="display:flex;gap:8px;font-size:13px;align-items:flex-start"><input type="checkbox" ${LG.ok?'checked':''} onchange="LG.ok=this.checked;if(this.checked)perms();render()"> <span>I approve <b>camera, microphone, location and Aadhaar access</b> for this screening.</span></label>
 <div id="mp">${loc?mapV():''}</div>${polBlocked()?`<div class="note" style="margin-top:12px">Camera, microphone and location are blocked inside this preview window. Open the page in a full browser tab so your browser can ask for access.<div style="margin-top:8px"><button type="button" class="sb" onclick="window.open(location.href,'_blank')">Open in full page</button></div></div>`:''}
-<div style="margin-top:16px"><button class="pr w" onclick="if(LG.ok&&!P.asked)perms();view='cand';cur=0;render()">Proceed</button></div></div></main>`}
+<div style="margin-top:16px"><button class="pr w" onclick="startScreen()">Proceed</button></div></div></main>`}
+function startScreen(){LG.err='';if(INV&&INV.em&&INV.em!=='—'&&(LG.email||'').trim().toLowerCase()!==String(INV.em).trim().toLowerCase()){LG.err='Use the email address from your invite.';return render()}if(INV&&INV.pass&&(LG.pw||'')!==INV.pass){LG.err='Enter the temporary password from your invite.';return render()}if(LG.ok&&!P.asked)perms();view='cand';cur=0;render()}
 function adV(){const g=LG;return `<label style="display:flex;gap:8px;font-size:13px;align-items:flex-start;margin-top:12px"><input type="checkbox" ${g.ad?'checked':''} onchange="LG.ad=this.checked;if(!this.checked){LG.otpSent=0;LG.otpOk=0;LG.otp='';LG.err=''}render()"> <span>I agree to share my <b>Aadhaar number</b> and confirm it with an OTP sent to my Aadhaar-linked mobile number. I allow it to be used for identity verification in this screening.</span></label>${g.ad?`<div style="margin-top:8px"><label class="l">Aadhaar number</label><input inputmode="numeric" maxlength="12" placeholder="12-digit Aadhaar number" value="${esc(g.an)}" ${g.otpSent?'disabled':''} oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,12);LG.an=this.value">${!g.otpSent?`<div style="margin-top:8px"><button type="button" class="sb" onclick="if((LG.an||'').length==12){LG.otpSent=1;LG.err=''}else LG.err='Enter a 12-digit Aadhaar number';render()">Send OTP</button></div>`:''}${g.otpSent&&!g.otpOk?`<label class="l">Enter OTP</label><input inputmode="numeric" maxlength="6" placeholder="6-digit OTP" value="${esc(g.otp)}" oninput="this.value=this.value.replace(/[^0-9]/g,'').slice(0,6);LG.otp=this.value"><div class="mu" style="margin-top:4px">OTP sent to the mobile number linked with Aadhaar. Demo: any 6 digits will work.</div><div style="margin-top:8px"><button type="button" class="sb" onclick="if((LG.otp||'').length==6){LG.otpOk=1;LG.err=''}else LG.err='Enter the 6-digit OTP';render()">Verify OTP</button></div>`:''}${g.otpOk?`<div style="margin-top:8px">${tag('Aadhaar OTP verified')}</div>`:''}${g.err?`<div class="er">${g.err}</div>`:''}</div>`:''}`}
 function mapV(){return `<div style="margin-top:12px"><svg viewBox="0 0 300 130" width="100%" style="border-radius:10px;background:#e6eee8"><path d="M0 40H300M0 95H300M70 0V130M200 0V130M0 120L300 20" stroke="#cdd9d1" stroke-width="7" fill="none"/><circle cx="150" cy="65" r="42" fill="#25a55333" stroke="#25a553" stroke-width="2"/><circle cx="150" cy="65" r="7" fill="#157a3c"/></svg><div class="mu">${loc?'Location captured · Accuracy ±'+loc+' m (schematic map)':'Location not shared yet'}</div></div>`}
 async function perms(){P={asked:1};
@@ -370,8 +416,9 @@ return `<div class="card"><h2>Face biometrics</h2><p class="mu">This brief face 
 const on5=()=>view=='cand'&&cur==3&&FB.tab=='ver'&&!FB.done;
 function autoCh(){clearTimeout(CT);if(!on5())return;const c=FB.ch||0;FB.det=0;render();CT=setTimeout(()=>{if(!on5())return;FB.det=1;render();CT=setTimeout(()=>{if(!on5())return;FB.ch=c+1;FB.det=0;if(FB.ch>=3){FB.ver=snap();FB.score=null;FB.sst='run';FB.done=1;render();selfieMatch()}else autoCh()},900)},2600)}
 /* GENERATE CV */
-function openGen(r){gret=r;GC=Object.assign({name:D.name,mob:D.mob,email:D.email,city:D.dist,trade:D.trade,exp:D.exp,edu:'10th pass',emp:[{},{},{}],langs:{Hindi:1}},GC.name?GC:{});GC.prev=0;view='gencv';render()}
-function genV(){const g=GC,f=(k,l,ph,x)=>`<div><label class="l">${l}</label><input ${x||''} placeholder="${ph||''}" value="${esc(g[k])}" oninput="GC['${k}']=this.value"></div>`;
+function ensureGC(){const base={name:D.name||'',mob:D.mob||'',email:D.email||'',city:D.dist||D.city||'',trade:D.trade||'',exp:D.exp||'',edu:'10th pass',emp:[{},{},{}],langs:{Hindi:1},prev:0};GC=Object.assign(base,GC&&GC.name?GC:{});if(!Array.isArray(GC.emp)||GC.emp.length<3)GC.emp=[{},{},{}];GC.emp=GC.emp.map(e=>e||{});if(!GC.langs)GC.langs={Hindi:1}}
+function openGen(r){gret=r;ensureGC();GC.prev=0;view='gencv';render()}
+function genV(){ensureGC();const g=GC,f=(k,l,ph,x)=>`<div><label class="l">${l}</label><input ${x||''} placeholder="${ph||''}" value="${esc(g[k])}" oninput="GC['${k}']=this.value"></div>`;
 if(g.prev)return `<div class="card"><h2>CV preview</h2>${cvHtml()}<div class="bar"><button class="sb" onclick="GC.prev=0;render()">Edit</button><button class="pr" onclick="saveCV()">${gret=='cand'?'Use this CV':'Save CV'}</button></div></div>`;
 return `<div class="card"><h2>Generate CV</h2><p class="mu">Fill in the details to create a CV for a worker who does not have one.</p><div class="g2">${f('name','Full name','As on passport')}${f('mob','Mobile number','10 digits','inputmode="numeric" maxlength="10"')}${f('email','Email address','name@example.com')}${f('city','Village / city and state','e.g. Gorakhpur, Uttar Pradesh')}${f('trade','Trade or work','e.g. Welder')}
 <div><label class="l">Total experience</label><select onchange="GC.exp=this.value"><option value="">Select</option>${opt(EXPS,g.exp)}</select></div><div><label class="l">Education</label><select onchange="GC.edu=this.value">${opt(['Below 10th','10th pass','12th pass','ITI','Diploma','Graduate'],g.edu)}</select></div>${f('cert','Trade certificate or training','e.g. ITI Welder, NCVT')}${f('skills','Key skills (comma separated)','e.g. Arc welding, TIG, pipe fitting')}</div>
@@ -424,7 +471,8 @@ if(f.type&&f.type.startsWith('image'))p=`<img src="${f.url}" alt="" style="width
 else if(isPdf(f))p=f.thumb?`<img src="${f.thumb}" alt="" style="width:100%;max-height:150px;object-fit:contain;object-position:top;border-radius:8px;background:var(--sf);margin-top:10px">`:f.pdfErr?'<div class="note">PDF attached. A preview could not be created here.</div>':'<div class="note">Preparing preview…</div>';
 else{p=`<div class="note">${esc(f.name)} is attached. No preview is available for this file type.</div>`;full=0}
 return `<div style="margin-top:8px"><b style="font-size:13px;overflow-wrap:anywhere">${esc(f.name)}</b> ${f.scan?tag('Reading…','w'):tag('Uploaded')}</div>${f.scan?`<div class="scn" style="margin-top:10px">${p.replace('margin-top:10px','margin-top:0')}<span class="scl"></span><div class="scm">Reading document (OCR)…</div></div>`:p}${full&&!f.pdfErr?`<div style="margin-top:8px"><button type="button" class="sb" style="padding:5px 14px;font-size:13px" onclick="openFull('${k}')">View full size</button></div>`:''}`}
-render();
+applyScreenRoute();screenBoot=1;render();screenBoot=0;
+window.addEventListener('popstate',()=>{screenLock=1;applyScreenRoute();render();screenLock=0});
 </script>
 </body>
 </html>
