@@ -192,6 +192,9 @@ html,body{height:100%}body:has(.dash){overflow:hidden}
 .gt th{background:#24aa4d;color:#fff;font-size:13px;font-weight:700;padding:13px 18px;border:0;vertical-align:middle}
 .gt td{padding:15px 18px;border:0;vertical-align:middle}.gt tbody tr:nth-child(even) td{background:var(--sf)}.gt tbody tr:nth-child(odd) td{background:var(--card)}
 .gt td.ac{white-space:nowrap}
+.wsc{max-height:calc(48px + 52px * 8);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;border-radius:14px}
+.wsc .gt thead th{position:sticky;top:0;z-index:1}
+.wsc .gt tbody tr td{height:52px;min-height:52px;box-sizing:border-box}
 .wbt{display:inline-flex;gap:6px;align-items:center;background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:99px;padding:5px 13px;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;margin-right:8px}.wbt:hover{background:var(--sf)}
 /* applicant screening invite modal */
 .ov .card.iv{max-width:470px;padding:24px 26px 26px}
@@ -317,6 +320,8 @@ body:has(.dash){overflow:auto;height:auto}
 .at{flex-wrap:nowrap;align-items:center;height:72px;min-height:72px}
 .at .ab.w{margin-left:auto;flex:none}
 .atl{max-height:288px}
+.wsc{max-height:calc(52px + 56px * 8)}
+.wsc .gt tbody tr td{height:56px;min-height:56px}
 .rb{align-items:flex-start}
 .im .acts,.ivx,.bar{flex-wrap:wrap}
 .im .acts .sb,.im .acts .pr,.ivc,.ivs{flex:1 1 calc(50% - 8px);justify-content:center}
@@ -764,7 +769,7 @@ CANDS.push(
 const EXPD=['6 to 10 years','3 to 5 years','1 to 2 years','6 to 10 years','More than 10 years','Less than 1 year','Fresher','3 to 5 years','1 to 2 years','More than 10 years','More than 10 years','3 to 5 years','6 to 10 years','3 to 5 years','Less than 1 year','1 to 2 years','1 to 2 years','Fresher','6 to 10 years','Fresher','3 to 5 years','Less than 1 year'],
 LOCD=[['Gorakhpur','Uttar Pradesh'],['Patna','Bihar'],['Jaipur','Rajasthan'],['Lucknow','Uttar Pradesh'],['Varanasi','Uttar Pradesh'],['Gaya','Bihar'],['Alwar','Rajasthan'],['Kolkata','West Bengal'],['Hyderabad','Telangana'],['Kozhikode','Kerala'],['Ludhiana','Punjab'],['Indore','Madhya Pradesh'],['Surat','Gujarat'],['Nagpur','Maharashtra'],['Ranchi','Jharkhand'],['Bhubaneswar','Odisha'],['Coimbatore','Tamil Nadu'],['Siwan','Bihar'],['Meerut','Uttar Pradesh'],['Ranchi','Jharkhand'],['Dehradun','Uttarakhand'],['Jodhpur','Rajasthan']];
 CANDS.forEach((x,i)=>{x.exp=x.exp||EXPD[i];x.city=x.city||LOCD[i][0];x.state=x.state||LOCD[i][1];x.ph=x.ph||'9'+String(((i+3)*48271937)%1e9).padStart(9,'0')});
-const ANS=[['Total work experience','6 yrs 4 mths'],['Average job tenure','1 yr 8 mths'],['Longest job tenure','3 yrs 2 mths'],['Employers in last 5 years','3'],['Gap since last job','Less than 3 months'],['Last monthly salary','25,000 to 35,000'],['Expected salary abroad','60,000 to 80,000'],['Salary offered','60,000 to 80,000'],['Same trade abroad','Same trade'],['Worked abroad before','No'],['Reason for leaving','Better job opportunity'],['Language comfort','Can speak a little'],['Time needed to travel','15 to 30 days'],['Other job offer','No'],['Family support','Yes, fully'],['People depending on income','4'],['Travel time to departure city','1 to 3 hours']];
+const ANS=[['Total work experience','6 yrs 4 mths'],['Average job tenure','1 yr 8 mths'],['Employers in last 5 years','3'],['Gap since last job','Less than 3 months'],['Last monthly salary','25,000 to 35,000'],['Expected salary abroad','60,000 to 80,000'],['Salary offered','60,000 to 80,000'],['Same trade abroad','Same trade'],['Worked abroad before','No'],['Reason for leaving','Better job opportunity'],['Language comfort','Can speak a little'],['Time needed to travel','15 to 30 days'],['Other job offer','No'],['Family support','Yes, fully'],['People depending on income','4'],['Travel time to departure city','1 to 3 hours']];
 
 const INV_KEY='owi_invites', CAND_KEY='owi_cands';
 function uid(){const a=crypto.getRandomValues(new Uint8Array(10));return [...a].map(x=>x.toString(16).padStart(2,'0')).join('')}
@@ -953,7 +958,7 @@ m=`<h1 class="pgt">Agent Dashboard</h1>${flash?`<div class="note">${esc(flash)}<
 <div class="wtabs"><button class="${wt=='roles'?'on':''}" onclick="wt='roles';flash='';render()">${SV('<path d="M4 8l8-4 8 4v9l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v9"/>',18)}Roles</button><button class="${wt=='emps'?'on':''}" onclick="wt='emps';flash='';render()">${SV(P.users,18)}Applicants</button></div>
 <div class="card wcard"><div class="wch"><div><h2>${wt=='roles'?'Roles':'Applicants'}</h2><p class="mu">${wt=='roles'?'Manage role names (trade or work) that applicants can be invited for.':'Manage applicants, their trade or work and geofencing approval.'}</p></div>
 ${wt=='roles'?`<button class="addb" onclick="inv={};modal='role';render()">${SV(P.plus,16)}Add role</button>`:`<button class="addb" onclick="inv={};modal='inv';render()">${SV(P.plus,16)}Add applicant</button>`}</div>
-<div class="sc">${rows}</div></div>`}
+<div class="sc wsc">${rows}</div></div>`}
 return `<div class="dash${navOpen?' navopen':''}">${mbar}${side}<div class="dm">${m}</div></div>${pw()}`}
 function tbl(){const e=$('#tb');if(!e)return;const r=CANDS.map((x,i)=>[x,i]).filter(([x])=>(!FG.length||FG.includes(x.geo))&&(!FS.length||FS.includes(stat(x)))&&(x.id+' '+x.n+' '+x.t+' '+(x.exp||'')+' '+x.em).toLowerCase().includes(q.toLowerCase()));
 const PS=8,np=Math.max(1,Math.ceil(r.length/PS));if(pg>np)pg=np;if(pg<1)pg=1;const rs=r.slice((pg-1)*PS,pg*PS);
@@ -997,7 +1002,7 @@ return F}
 function reportV(i){const x=CANDS[i],fl=flagsOf(x),k=fl.length,lv=k<=1?'Low':k<=3?'Medium':'High',act=k<=1?'PROCEED':k<=3?'HOLD':'REJECT',ac=k<=1?'g':k<=3?'a':'r',A=Object.fromEntries(ANS),
 RW=(a,b)=>`<div class="rw"><span>${a}</span><b>${b}</b></div>`,loc=[x.city,x.state].filter(Boolean).join(', ')||'—';
 const prof=[['Name',esc(x.n)],['Email',esc(x.em)],['Phone',esc(x.mob||x.ph||'—')],['Trade or work',esc(x.t)],['Experience level',esc(x.exp||'—')],['Experience confirmed',A['Total work experience']],['Location',esc(loc)],['Employers in last 5 years',A['Employers in last 5 years']],['Aadhaar',vtx(x.aad)],['PAN',vtx(x.pan)],['Identity (face) match',x.face?x.face+'%':'—'],['Trade match',x.m?x.m+'%':'—']];
-const stab=['Reason for leaving','Time needed to travel','Gap since last job','Average job tenure','Longest job tenure','Worked abroad before','Same trade abroad','Language comfort','Other job offer','Family support'];
+const stab=['Reason for leaving','Time needed to travel','Gap since last job','Average job tenure','Worked abroad before','Same trade abroad','Language comfort','Other job offer','Family support'];
 const comp=[['Last monthly salary',A['Last monthly salary']],['Expected salary abroad',A['Expected salary abroad']],['Salary offered',A['Salary offered']],['Salary gap','None'],['People depending on income',A['People depending on income']],['Geofencing',x.geo]];
 const docs=[['Aadhaar',x.aad],['PAN',x.pan],['Face check',x.face?'Verified':'Pending']];
 return `<h1 class="pgt">Agent Dashboard</h1><button class="bk" onclick="rep=null;render()">${SV('<path d="M19 12H5M11 6l-6 6 6 6"/>',16)} Back to applicants</button>
