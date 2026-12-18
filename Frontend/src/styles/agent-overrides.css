@@ -1,8 +1,0 @@
-/* NavLink / layout tweaks for React agent shell */
-.sd a {
-  display: flex;
-  gap: 10px;
-  align-items: center;
-  text-decoration: none;
-  color: inherit;
-}

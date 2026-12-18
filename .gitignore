@@ -1,13 +1,5 @@
-.vercel
 .DS_Store
 Thumbs.db
+*.log
 .env
 .env.*
-node_modules
-Backend/.venv/
-Backend/owi.db
-**/__pycache__/
-*.py[cod]
-Frontend/dist/
-.vercel
-.env*

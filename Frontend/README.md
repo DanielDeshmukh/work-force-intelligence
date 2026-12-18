@@ -1,22 +1,32 @@
-# OWI Frontend (Vite + React)
+# React + TypeScript + Vite
 
-## Setup
+This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
 
-```powershell
-cd Frontend
-npm install
+Currently, two official plugins are available:
+
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+
+## React Compiler
+
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+
+## Expanding the Oxlint configuration
+
+If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+
+```json
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["react", "typescript", "oxc"],
+  "options": {
+    "typeAware": true
+  },
+  "rules": {
+    "react/rules-of-hooks": "error",
+    "react/only-export-components": ["warn", { "allowConstantExport": true }]
+  }
+}
 ```
 
-## Run
-
-Default dev server uses port **5174** (see `vite.config.ts`). If that port is busy, pick another:
-
-```powershell
-npm run dev -- --host 127.0.0.1 --port 5175
-```
-
-Set `vite.config.ts` `server.proxy['/api'].target` to match your Backend port (default `8001`).
-
-## Routes
-
-Mirrors legacy `vercel.json` HR and screening paths. Root `index.html` / `screening.html` remain reference until full UI parity.
+See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
