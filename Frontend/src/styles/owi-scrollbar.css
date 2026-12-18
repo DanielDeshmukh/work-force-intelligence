@@ -1,0 +1,75 @@
+/* Thin custom scrollbars — Century Gothic app chrome */
+
+html:has(.owi-dash),
+body:has(.owi-dash),
+body:has(.owi-auth),
+.owi-auth,
+.owi-dash .dm,
+.owi-dash .sd,
+.owi-dash .atl,
+.owi-dash .sc,
+.owi-dash .fls,
+.owi-dash .ov .card,
+.owi-dash .ov .card.im {
+  scrollbar-width: thin;
+  scrollbar-color: #a8bdb3 transparent;
+}
+
+html:has(.owi-dash)::-webkit-scrollbar,
+body:has(.owi-dash)::-webkit-scrollbar,
+.owi-auth::-webkit-scrollbar,
+.owi-dash .dm::-webkit-scrollbar,
+.owi-dash .sd::-webkit-scrollbar,
+.owi-dash .atl::-webkit-scrollbar,
+.owi-dash .sc::-webkit-scrollbar,
+.owi-dash .fls::-webkit-scrollbar,
+.owi-dash .ov .card::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+html:has(.owi-dash)::-webkit-scrollbar-track,
+body:has(.owi-dash)::-webkit-scrollbar-track,
+.owi-auth::-webkit-scrollbar-track,
+.owi-dash .dm::-webkit-scrollbar-track,
+.owi-dash .sd::-webkit-scrollbar-track,
+.owi-dash .atl::-webkit-scrollbar-track,
+.owi-dash .sc::-webkit-scrollbar-track,
+.owi-dash .fls::-webkit-scrollbar-track,
+.owi-dash .ov .card::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+html:has(.owi-dash)::-webkit-scrollbar-thumb,
+body:has(.owi-dash)::-webkit-scrollbar-thumb,
+.owi-auth::-webkit-scrollbar-thumb,
+.owi-dash .dm::-webkit-scrollbar-thumb,
+.owi-dash .sd::-webkit-scrollbar-thumb,
+.owi-dash .atl::-webkit-scrollbar-thumb,
+.owi-dash .sc::-webkit-scrollbar-thumb,
+.owi-dash .fls::-webkit-scrollbar-thumb,
+.owi-dash .ov .card::-webkit-scrollbar-thumb {
+  background: #a8bdb3;
+  border-radius: 99px;
+  border: 1px solid transparent;
+  background-clip: padding-box;
+}
+
+html:has(.owi-dash)::-webkit-scrollbar-thumb:hover,
+body:has(.owi-dash)::-webkit-scrollbar-thumb:hover,
+.owi-auth::-webkit-scrollbar-thumb:hover,
+.owi-dash .dm::-webkit-scrollbar-thumb:hover,
+.owi-dash .sd::-webkit-scrollbar-thumb:hover,
+.owi-dash .atl::-webkit-scrollbar-thumb:hover,
+.owi-dash .sc::-webkit-scrollbar-thumb:hover,
+.owi-dash .fls::-webkit-scrollbar-thumb:hover,
+.owi-dash .ov .card::-webkit-scrollbar-thumb:hover {
+  background: #8fa89c;
+  background-clip: padding-box;
+}
+
+.owi-auth::-webkit-scrollbar-corner,
+.owi-dash .dm::-webkit-scrollbar-corner,
+.owi-dash .ov .card::-webkit-scrollbar-corner {
+  background: transparent;
+}

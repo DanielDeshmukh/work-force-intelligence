@@ -1,6 +1,55 @@
 @import 'tailwindcss';
+@import url('https://fonts.googleapis.com/css2?family=Questrial&display=swap');
 
+:root {
+  --owi-font:
+    'Century Gothic', CenturyGothic, 'Apple Gothic', AppleGothic, Questrial,
+    system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --g: #24aa4d;
+  --gd: #24aa4d;
+  --bg: #f1f7f3;
+  --card: #fff;
+  --tx: #17261d;
+  --mu: #62746a;
+  --bd: #d9e4dd;
+  --sf: #e8f5ec;
+  --er: #d64545;
+  --wa: #e8912d;
+  color-scheme: light;
+}
+
+html,
+body,
+#root,
+button,
+input,
+select,
+textarea,
+table,
+th,
+td,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+a,
+label,
+span,
+div {
+  font-family: var(--owi-font);
+}
+
+html,
 body {
   margin: 0;
-  min-height: 100vh;
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--tx);
+}
+
+#root {
+  min-height: 100%;
 }
