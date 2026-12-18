@@ -25,11 +25,28 @@ async function parse<T>(res: Response): Promise<T> {
   return body as T
 }
 
+/** Vercel SPA rewrites return index.html for /api/* unless a real API is hosted. */
+async function parseArray<T>(res: Response, label: string): Promise<T[]> {
+  const ct = res.headers.get('content-type') ?? ''
+  if (res.ok && ct.includes('text/html')) {
+    throw new Error(
+      'API is not reachable on this host (got HTML). Deploy the Backend or set VITE_API_URL at build time.',
+    )
+  }
+  const data = await parse<unknown>(res)
+  if (!Array.isArray(data)) {
+    throw new Error(`${label}: invalid API response`)
+  }
+  return data as T[]
+}
+
 export const api = {
   health: () => fetch(`${API}/health`).then((r) => parse<{ status: string }>(r)),
 
   applicants: () =>
-    fetch(`${API}/applicants`, { headers: jsonHeaders }).then((r) => parse<Applicant[]>(r)),
+    fetch(`${API}/applicants`, { headers: jsonHeaders }).then((r) =>
+      parseArray<Applicant>(r, 'applicants'),
+    ),
 
   applicant: (id: string) =>
     fetch(`${API}/applicants/${encodeURIComponent(id)}`, { headers: jsonHeaders }).then((r) =>
@@ -55,7 +72,7 @@ export const api = {
     ).then((r) => parse<InviteResponse>(r)),
 
   trades: () =>
-    fetch(`${API}/trades`, { headers: jsonHeaders }).then((r) => parse<string[]>(r)),
+    fetch(`${API}/trades`, { headers: jsonHeaders }).then((r) => parseArray<string>(r, 'trades')),
 
   addTrade: (name: string) =>
     fetch(`${API}/trades`, {

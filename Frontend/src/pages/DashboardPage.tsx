@@ -19,18 +19,20 @@ export function DashboardPage() {
   const [sent, setSent] = useState(loadSentMap)
 
   const stats = useMemo(() => {
-    const n = list.length
-    const cnt = (s: ReturnType<typeof applicantStat>) => list.filter((a) => applicantStat(a) === s).length
-    const att = list
+    const rows = Array.isArray(list) ? list : []
+    const n = rows.length
+    const cnt = (s: ReturnType<typeof applicantStat>) =>
+      rows.filter((a) => applicantStat(a) === s).length
+    const att = rows
       .map((a, i) => ({ a, i }))
       .filter(({ a }) => applicantStat(a) !== 'Completed')
     const byExp = EXP5.map((name) => ({
       name,
-      value: list.filter((x) => x.experience === name).length,
+      value: rows.filter((x) => x.experience === name).length,
     })).filter((d) => d.value > 0)
     const byTrade = TRADES_DEFAULT.map((name) => ({
       name,
-      count: list.filter((x) => x.trade === name).length,
+      count: rows.filter((x) => x.trade === name).length,
     })).filter((d) => d.count > 0)
     return { n, cnt, att, byExp, byTrade }
   }, [list])

@@ -10,8 +10,10 @@ export function useApplicants() {
     setLoading(true)
     setError('')
     try {
-      setList(await api.applicants())
+      const rows = await api.applicants()
+      setList(Array.isArray(rows) ? rows : [])
     } catch (e) {
+      setList([])
       setError(e instanceof Error ? e.message : 'Failed to load')
     } finally {
       setLoading(false)

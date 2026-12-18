@@ -10,7 +10,9 @@ export function useTrades() {
     setLoading(true)
     try {
       const t = await api.trades()
-      if (t.length) setTrades(t)
+      if (Array.isArray(t) && t.length) setTrades(t)
+    } catch {
+      /* keep TRADES_DEFAULT */
     } finally {
       setLoading(false)
     }
