@@ -1,5 +1,7 @@
-import { useState } from 'react'
-import { useDashboard } from '../../context/DashboardContext'
+import { useId, useRef, useState } from 'react'
+import { useDashboard, type InviteDraft } from '../../context/DashboardContext'
+import { candidateToInviteDraft } from '../../lib/applicantDraft'
+import { ApplicantFormFields } from '../forms/ApplicantFormFields'
 
 type EditApplicantModalProps = {
   applicantId: string
@@ -9,69 +11,49 @@ type EditApplicantModalProps = {
 export function EditApplicantModal({ applicantId, onClose }: EditApplicantModalProps) {
   const { candidates, trades, updateApplicant } = useDashboard()
   const c = candidates.find((x) => x.id === applicantId)
-  const [name, setName] = useState(c?.n ?? '')
-  const [em, setEm] = useState(c?.em === '—' ? '' : c?.em ?? '')
-  const [trade, setTrade] = useState(c?.t ?? '')
-  const [geo, setGeo] = useState(c?.geo === 'Required')
-  const [err, setErr] = useState('')
+  const [draft, setDraft] = useState<InviteDraft | null>(() =>
+    c ? candidateToInviteDraft(c) : null,
+  )
+  const fileId = useId()
+  const fileRef = useRef<HTMLInputElement>(null)
 
-  if (!c) return null
+  if (!c || !draft) return null
+
+  function patch(partial: Partial<InviteDraft>) {
+    setDraft((d) => (d ? { ...d, ...partial, err: undefined } : d))
+  }
 
   function submit() {
-    const n = name.trim()
-    if (!n || !trade) {
-      setErr('Enter the applicant name and trade or work.')
+    if (!draft) return
+    const name = draft.name.trim()
+    const trade = draft.t.trim()
+    if (!name || !trade) {
+      setDraft({ ...draft, err: 'Enter the applicant name and trade or work.' })
       return
     }
-    updateApplicant(applicantId, {
-      name: n,
-      em: em.trim(),
-      trade,
-      geoRequired: geo,
-    })
+    updateApplicant(applicantId, { ...draft, name, t: trade })
     onClose()
   }
 
   return (
-    <div className="ov" role="dialog" aria-modal="true">
+    <div className="ov" role="dialog" aria-modal="true" aria-labelledby="edit-applicant-title">
       <div className="card im">
-        <h2>Edit applicant</h2>
-        <div className="g2">
-          <div>
-            <label className="l">Applicant name</label>
-            <input value={name} onChange={(e) => setName(e.target.value)} />
-          </div>
-          <div>
-            <label className="l">Work email</label>
-            <input
-              type="email"
-              placeholder="name@company.com"
-              value={em}
-              onChange={(e) => setEm(e.target.value)}
-            />
-          </div>
-          <div>
-            <label className="l">Trade or work</label>
-            <select value={trade} onChange={(e) => setTrade(e.target.value)}>
-              {trades.map((t) => (
-                <option key={t} value={t}>
-                  {t}
-                </option>
-              ))}
-            </select>
-          </div>
-        </div>
-        <label className="ck">
-          <input
-            type="checkbox"
-            checked={geo}
-            onChange={(e) => setGeo(e.target.checked)}
-          />
-          Require geofencing for this applicant
-        </label>
-        {err ? (
+        <h2 id="edit-applicant-title">Edit applicant</h2>
+        <p className="mu im-sub">
+          Update contact, location, trade, and screening preferences for{' '}
+          <b>{c.id}</b>.
+        </p>
+        <ApplicantFormFields
+          idPrefix="edit"
+          draft={draft}
+          trades={trades}
+          fileId={fileId}
+          fileRef={fileRef}
+          onChange={patch}
+        />
+        {draft.err ? (
           <div className="er" style={{ marginTop: 12 }}>
-            {err}
+            {draft.err}
           </div>
         ) : null}
         <div className="acts">

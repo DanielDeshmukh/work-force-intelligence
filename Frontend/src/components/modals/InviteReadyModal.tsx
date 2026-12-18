@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import type { InviteReady } from '../../context/DashboardContext'
+import { iconTip } from '../../lib/iconTip'
 import { NAV_ICONS, NavIcon } from '../dashboard/NavIcon'
 
 type InviteReadyModalProps = {
@@ -48,8 +49,8 @@ export function InviteReadyModal({ ready, onClose }: InviteReadyModalProps) {
       <div className="card iv">
         <div className="ivh">
           <h2>Applicant screening invite</h2>
-          <button type="button" className="x" aria-label="Close" onClick={onClose}>
-            <NavIcon paths={NAV_ICONS.close} size={18} />
+          <button type="button" className="x" {...iconTip('Close')} onClick={onClose}>
+            <NavIcon icon={NAV_ICONS.close} size={18} />
           </button>
         </div>
         <div className="ivk">INVITE READY</div>
@@ -69,10 +70,7 @@ export function InviteReadyModal({ ready, onClose }: InviteReadyModalProps) {
             <small>Screening link</small>
             <a href={ready.url} target="_blank" rel="noopener noreferrer">
               {ready.url}
-              <NavIcon
-                paths='<path d="M14 4h6v6M20 4l-9 9M18 14v5H5V6h5"/>'
-                size={15}
-              />
+              <NavIcon icon={NAV_ICONS.openInNew} size={15} />
             </a>
           </div>
         </div>
@@ -83,21 +81,11 @@ export function InviteReadyModal({ ready, onClose }: InviteReadyModalProps) {
         ) : null}
         <div className="ivx">
           <button type="button" className="ivc" onClick={copy}>
-            <NavIcon
-              paths={
-                copied
-                  ? '<path d="M5 12.5l4.5 4.5L19 7"/>'
-                  : '<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 012-2h9"/>'
-              }
-              size={17}
-            />
+            <NavIcon icon={copied ? NAV_ICONS.sent : NAV_ICONS.copy} size={17} />
             {copied ? 'Copied' : 'Copy'}
           </button>
           <button type="button" className="ivs" onClick={sendEmail}>
-            <NavIcon
-              paths='<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>'
-              size={17}
-            />
+            <NavIcon icon={NAV_ICONS.email} size={17} />
             Send email
           </button>
         </div>

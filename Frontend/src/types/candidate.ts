@@ -10,6 +10,8 @@ export type Candidate = {
   aad: string
   pan: string
   d: string
+  /** ISO date (YYYY-MM-DD) when the application was received */
+  enr?: string
   exp?: string
   city?: string
   state?: string

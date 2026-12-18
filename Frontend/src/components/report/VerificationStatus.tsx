@@ -1,22 +1,11 @@
-import { NavIcon } from '../dashboard/NavIcon'
+import type { IconType } from 'react-icons'
+import { APP_ICONS, NavIcon } from '../dashboard/NavIcon'
 
-const ICONS: Record<string, { slug: string; paths: string }> = {
-  Verified: {
-    slug: 'ok',
-    paths: '<circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/>',
-  },
-  'Not Verified': {
-    slug: 'bad',
-    paths: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3" fill="currentColor"/>',
-  },
-  Pending: {
-    slug: 'wait',
-    paths: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
-  },
-  'API Error': {
-    slug: 'warn',
-    paths: '<circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/>',
-  },
+const ICONS: Record<string, { slug: string; icon: IconType }> = {
+  Verified: { slug: 'ok', icon: APP_ICONS.verified },
+  'Not Verified': { slug: 'bad', icon: APP_ICONS.notVerified },
+  Pending: { slug: 'wait', icon: APP_ICONS.pending },
+  'API Error': { slug: 'warn', icon: APP_ICONS.apiError },
 }
 
 type VerificationStatusProps = {
@@ -24,10 +13,10 @@ type VerificationStatusProps = {
 }
 
 export function VerificationStatus({ value }: VerificationStatusProps) {
-  const icon = ICONS[value] ?? ICONS.Pending
+  const meta = ICONS[value] ?? ICONS.Pending
   return (
-    <span className={`vi vi-${icon.slug}`} title={value} aria-label={value}>
-      <NavIcon paths={icon.paths} size={22} />
+    <span className={`vi vi-${meta.slug}`} title={value} aria-label={value}>
+      <NavIcon icon={meta.icon} size={22} />
     </span>
   )
 }

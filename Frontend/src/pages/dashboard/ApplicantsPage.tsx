@@ -8,6 +8,7 @@ import { NAV_ICONS, NavIcon } from '../../components/dashboard/NavIcon'
 import type { InviteReady } from '../../context/DashboardContext'
 import { useDashboard } from '../../context/DashboardContext'
 import { applicantStatus } from '../../lib/candidates'
+import { iconTip } from '../../lib/iconTip'
 import type { Candidate } from '../../types/candidate'
 
 const PAGE_SIZE = 10
@@ -65,8 +66,7 @@ export function ApplicantsPage() {
 
   return (
     <div className="applicants-page">
-      <h1 className="pgt">Applicants</h1>
-      <div className="card applicants-card">
+      <div className="card applicants-card applicants-card--notop">
         <div className="tb2">
           <input
             placeholder="Search by name, ID or trade"
@@ -96,10 +96,7 @@ export function ApplicantsPage() {
             onOpenChange={(o) => setOpenFilter(o ? 'g' : null)}
           />
           <button type="button" className="inb" onClick={openInviteForm}>
-            <NavIcon
-              paths='<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M19 8v6M16 11h6"/>'
-              size={20}
-            />
+            <NavIcon icon={NAV_ICONS.inv} size={20} />
             Invite applicant
           </button>
         </div>
@@ -138,26 +135,21 @@ export function ApplicantsPage() {
                         <button
                           type="button"
                           className="ab w ab-view"
+                          {...iconTip('View report')}
                           onClick={() => navigate(`/applicants/${encodeURIComponent(c.id)}`)}
                         >
-                          <NavIcon
-                            paths='<path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/>'
-                            size={16}
-                          />
+                          <NavIcon icon={NAV_ICONS.view} size={16} />
                           View
                         </button>
                       ) : (
                         <button
                           type="button"
                           className="ab w"
+                          {...iconTip(sent[c.id] ? 'Link sent' : 'Resend link')}
                           onClick={() => resendLink(c)}
                         >
                           <NavIcon
-                            paths={
-                              sent[c.id]
-                                ? NAV_ICONS.sent
-                                : NAV_ICONS.send
-                            }
+                            icon={sent[c.id] ? NAV_ICONS.sent : NAV_ICONS.send}
                             size={16}
                           />
                           {sent[c.id] ? 'Link sent' : 'Resend link'}

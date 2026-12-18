@@ -1,7 +1,8 @@
 import type { Candidate } from '../types/candidate'
+import { normalizeCandidateList } from '../lib/enrollmentDates'
+import { EXTRA_MOCK_CANDIDATES } from './extraMockCandidates'
 
-/** Seed applicants — parity with index.html CANDS */
-export const SEED_CANDIDATES: Candidate[] = [
+const LEGACY_SEED: Candidate[] = [
   {
     "id": "OWI-1001",
     "em": "ramesh.yadav@mail.com",
@@ -387,3 +388,10 @@ export const SEED_CANDIDATES: Candidate[] = [
     "ph": "9158526488"
   }
 ]
+
+function buildSeedCandidates(): Candidate[] {
+  return normalizeCandidateList([...LEGACY_SEED, ...EXTRA_MOCK_CANDIDATES])
+}
+
+/** Seed applicants — legacy demo rows + expanded mock cohort */
+export const SEED_CANDIDATES: Candidate[] = buildSeedCandidates()

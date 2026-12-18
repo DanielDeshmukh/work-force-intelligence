@@ -12,9 +12,15 @@ export type LocationValue = {
 type LocationFieldsProps = {
   value: LocationValue
   onChange: (next: LocationValue) => void
+  idPrefix?: string
 }
 
-export function LocationFields({ value, onChange }: LocationFieldsProps) {
+export function LocationFields({
+  value,
+  onChange,
+  idPrefix = 'inv',
+}: LocationFieldsProps) {
+  const distListId = `${idPrefix}-dist-list`
   const districts = useMemo(
     () => districtsForState(value.state),
     [value.state],
@@ -27,11 +33,11 @@ export function LocationFields({ value, onChange }: LocationFieldsProps) {
   return (
     <>
       <div>
-        <label className="l" htmlFor="inv-state">
+        <label className="l" htmlFor={`${idPrefix}-state`}>
           State
         </label>
         <select
-          id="inv-state"
+          id={`${idPrefix}-state`}
           value={value.state}
           onChange={(e) =>
             onChange({ state: e.target.value, dist: '', city: '', cityOther: '' })
@@ -46,12 +52,12 @@ export function LocationFields({ value, onChange }: LocationFieldsProps) {
         </select>
       </div>
       <div>
-        <label className="l" htmlFor="inv-dist">
+        <label className="l" htmlFor={`${idPrefix}-dist`}>
           District
         </label>
         <input
-          id="inv-dist"
-          list="inv-dist-list"
+          id={`${idPrefix}-dist`}
+          list={distListId}
           autoComplete="off"
           placeholder="Type district"
           value={value.dist}
@@ -59,18 +65,18 @@ export function LocationFields({ value, onChange }: LocationFieldsProps) {
             onChange({ ...value, dist: e.target.value, city: '', cityOther: '' })
           }
         />
-        <datalist id="inv-dist-list">
+        <datalist id={distListId}>
           {districts.map((d) => (
             <option key={d} value={d} />
           ))}
         </datalist>
       </div>
       <div>
-        <label className="l" htmlFor="inv-city">
+        <label className="l" htmlFor={`${idPrefix}-city`}>
           City
         </label>
         <select
-          id="inv-city"
+          id={`${idPrefix}-city`}
           value={value.city}
           onChange={(e) => onChange({ ...value, city: e.target.value, cityOther: '' })}
         >

@@ -16,6 +16,7 @@ import {
   screeningUrl,
   uid,
 } from '../lib/invite'
+import { normalizeCandidateList } from '../lib/enrollmentDates'
 import { resolvedCity } from '../lib/location'
 import type { Candidate } from '../types/candidate'
 
@@ -56,10 +57,7 @@ type DashboardContextValue = {
   addTrade: (name: string) => void
   updateTrade: (index: number, name: string) => { ok: true } | { ok: false; error: string }
   deleteTrade: (index: number) => void
-  updateApplicant: (
-    id: string,
-    patch: { name: string; em: string; trade: string; geoRequired: boolean },
-  ) => void
+  updateApplicant: (id: string, draft: InviteDraft) => void
   deleteApplicant: (id: string) => void
   addApplicant: (draft: InviteDraft) => InviteReady
   prepareApplicantInvite: (applicantId: string) => InviteReady | null
@@ -69,9 +67,15 @@ const DashboardContext = createContext<DashboardContextValue | null>(null)
 
 export function DashboardProvider({ children }: { children: ReactNode }) {
   const [trades, setTrades] = useState<string[]>(() => [...DEFAULT_TRADES])
-  const [candidates, setCandidates] = useState<Candidate[]>(
-    () => loadStoredCandidates() ?? [...SEED_CANDIDATES],
-  )
+  const [candidates, setCandidates] = useState<Candidate[]>(() => {
+    const stored = loadStoredCandidates()
+    if (stored?.length) {
+      const normalized = normalizeCandidateList(stored)
+      if (stored.some((c) => !c.enr)) persistCandidates(normalized)
+      return normalized
+    }
+    return [...SEED_CANDIDATES]
+  })
   const [flash, setFlash] = useState('')
 
   const addTrade = useCallback((name: string) => {
@@ -123,31 +127,38 @@ export function DashboardProvider({ children }: { children: ReactNode }) {
     })
   }, [])
 
-  const updateApplicant = useCallback(
-    (
-      id: string,
-      patch: { name: string; em: string; trade: string; geoRequired: boolean },
-    ) => {
-      setCandidates((prev) => {
-        const idx = prev.findIndex((c) => c.id === id)
-        if (idx < 0) return prev
-        const next = [...prev]
-        next[idx] = {
-          ...next[idx],
-          n: patch.name,
-          em: patch.em || '—',
-          t: patch.trade,
-          geo: patch.geoRequired ? 'Required' : 'Not required',
-        }
-        const updated = ensureInviteFields(next[idx])
-        next[idx] = updated
-        persistCandidates(next)
-        setFlash(`Applicant updated: ${patch.name}`)
-        return next
-      })
-    },
-    [],
-  )
+  const updateApplicant = useCallback((id: string, draft: InviteDraft) => {
+    const name = (draft.name || '').trim()
+    const trade = draft.t || ''
+    setCandidates((prev) => {
+      const idx = prev.findIndex((c) => c.id === id)
+      if (idx < 0) return prev
+      const next = [...prev]
+      const cvRef = draft.cvgen || draft.cvFileName
+      next[idx] = {
+        ...next[idx],
+        n: name,
+        em: (draft.em || '').trim() || '—',
+        t: trade,
+        geo: draft.geo ? 'Required' : 'Not required',
+        exp: draft.exp || '',
+        country: draft.country || '',
+        state: draft.state || '',
+        dist: draft.dist || '',
+        city: resolvedCity(draft.city, draft.cityOther),
+        addr: draft.addr || '',
+        pin: draft.pin || '',
+        mob: draft.mob || '',
+        cc: draft.cc || 'IN +91',
+        ...(cvRef ? { src: cvRef } : {}),
+      }
+      const updated = ensureInviteFields(next[idx])
+      next[idx] = updated
+      persistCandidates(next)
+      setFlash(`Applicant updated: ${name}`)
+      return next
+    })
+  }, [])
 
   const deleteApplicant = useCallback((id: string) => {
     setCandidates((prev) => {

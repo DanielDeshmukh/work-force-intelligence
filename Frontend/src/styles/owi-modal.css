@@ -37,14 +37,39 @@
 }
 
 .owi-dash .ov .card.im {
-  max-width: 660px;
-  padding: 26px;
+  max-width: 680px;
+  max-height: min(92dvh, 900px);
+  overflow: auto;
+  padding: 26px 28px 24px;
   box-sizing: border-box;
 }
 
 .owi-dash .ov .card.im h2 {
   font-size: 20px;
-  margin: 0 0 14px;
+  margin: 0 0 6px;
+}
+
+.owi-dash .ov .card.im .im-sub {
+  margin: 0 0 16px;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.owi-dash .im-form-grid > div > .l:first-child {
+  margin-top: 0;
+}
+
+.owi-dash .im-form-grid .im-full {
+  grid-column: 1 / -1;
+}
+
+.owi-dash .im .im-cv-label {
+  margin: 16px 0 8px;
+}
+
+.owi-dash .im .im-cv-meta {
+  flex-basis: 100%;
+  font-size: 13px;
 }
 
 .owi-dash .ov .card .l {

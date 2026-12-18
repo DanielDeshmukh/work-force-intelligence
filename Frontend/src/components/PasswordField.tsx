@@ -1,4 +1,5 @@
 import { useId, useState } from 'react'
+import { iconTip } from '../lib/iconTip'
 import { IconEye, IconEyeSlash } from './icons'
 
 type PasswordFieldProps = {
@@ -19,6 +20,7 @@ export function PasswordField({
   const autoId = useId()
   const id = idProp ?? autoId
   const [visible, setVisible] = useState(false)
+  const toggleTip = visible ? 'Hide password' : 'Show password'
 
   return (
     <>
@@ -36,7 +38,7 @@ export function PasswordField({
         />
         <button
           type="button"
-          aria-label={visible ? 'Hide password' : 'Show password'}
+          {...iconTip(toggleTip)}
           onClick={() => setVisible((v) => !v)}
         >
           {visible ? <IconEyeSlash /> : <IconEye />}

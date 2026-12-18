@@ -1,5 +1,6 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
+import { ApplicantsPagination } from '../../components/applicants/ApplicantsPagination'
 import { ApplicantStatusText } from '../../components/dashboard/ApplicantStatus'
 import { InviteModals } from '../../components/dashboard/InviteModals'
 import { NAV_ICONS, NavIcon } from '../../components/dashboard/NavIcon'
@@ -9,9 +10,9 @@ import { WorkspaceDeleteModal } from '../../components/modals/WorkspaceDeleteMod
 import type { InviteReady } from '../../context/DashboardContext'
 import { useDashboard } from '../../context/DashboardContext'
 import { applicantStatus } from '../../lib/candidates'
+import { iconTip } from '../../lib/iconTip'
 
-const ROLE_TAB_ICON =
-  '<path d="M4 8l8-4 8 4v9l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v9"/>'
+const WS_APPLICANTS_PAGE_SIZE = 10
 
 export function WorkspacePage() {
   const navigate = useNavigate()
@@ -25,15 +26,35 @@ export function WorkspacePage() {
   const [deleteRoleIndex, setDeleteRoleIndex] = useState<number | null>(null)
   const [deleteApplicantId, setDeleteApplicantId] = useState<string | null>(null)
   const [inviteReady, setInviteReady] = useState<InviteReady | null>(null)
+  const [applicantPage, setApplicantPage] = useState(1)
+
+  const applicantTotalPages = Math.max(
+    1,
+    Math.ceil(candidates.length / WS_APPLICANTS_PAGE_SIZE),
+  )
+  const safeApplicantPage = Math.min(
+    Math.max(1, applicantPage),
+    applicantTotalPages,
+  )
+  const applicantPageRows = useMemo(
+    () =>
+      candidates.slice(
+        (safeApplicantPage - 1) * WS_APPLICANTS_PAGE_SIZE,
+        safeApplicantPage * WS_APPLICANTS_PAGE_SIZE,
+      ),
+    [candidates, safeApplicantPage],
+  )
 
   function switchTab(toApplicants: boolean) {
     setFlash('')
+    setApplicantPage(1)
     navigate(toApplicants ? '/workspace/applicants' : '/workspace/roles')
   }
 
+  const pageShellClass = isApplicants ? 'workspace-applicants-page' : 'workspace-roles-page'
+
   return (
-    <>
-      <h1 className="pgt">Agent workspace</h1>
+    <div className={pageShellClass}>
       {flash ? (
         <div className="note">
           {flash}
@@ -62,7 +83,7 @@ export function WorkspacePage() {
           className={!isApplicants ? 'on' : undefined}
           onClick={() => switchTab(false)}
         >
-          <NavIcon paths={ROLE_TAB_ICON} size={18} />
+          <NavIcon icon={NAV_ICONS.roles} size={18} />
           Roles
         </button>
         <button
@@ -70,18 +91,18 @@ export function WorkspacePage() {
           className={isApplicants ? 'on' : undefined}
           onClick={() => switchTab(true)}
         >
-          <NavIcon paths={NAV_ICONS.users} size={18} />
+          <NavIcon icon={NAV_ICONS.users} size={18} />
           Applicants
         </button>
       </div>
 
-      <div className="card wcard">
+      <div className={`card wcard${isApplicants ? ' applicants-card' : ''}`}>
         <div className="wch">
           <div>
             <h2>{isApplicants ? 'Applicants' : 'Roles'}</h2>
             <p className="mu">
               {isApplicants
-                ? 'Manage applicants, their trade or work and geofencing approval.'
+                ? 'Manage applicants and their trade or work.'
                 : 'Manage role names (trade or work) that applicants can be invited for.'}
             </p>
           </div>
@@ -91,7 +112,7 @@ export function WorkspacePage() {
               className="addb"
               onClick={() => navigate('/workspace/applicants/add')}
             >
-              <NavIcon paths={NAV_ICONS.plus} size={16} />
+              <NavIcon icon={NAV_ICONS.plus} size={16} />
               Add applicant
             </button>
           ) : (
@@ -100,13 +121,15 @@ export function WorkspacePage() {
               className="addb"
               onClick={() => navigate('/workspace/roles/add')}
             >
-              <NavIcon paths={NAV_ICONS.plus} size={16} />
+              <NavIcon icon={NAV_ICONS.plus} size={16} />
               Add role
             </button>
           )}
         </div>
 
-        <div className="sc dash-tbl-sc">
+        <div
+          className={`sc dash-tbl-sc${isApplicants ? ' applicants-fit' : ''}`}
+        >
           {!isApplicants ? (
             <table>
               <thead>
@@ -126,24 +149,18 @@ export function WorkspacePage() {
                         <button
                           type="button"
                           className="wbt"
+                          {...iconTip('Edit role')}
                           onClick={() => setEditRoleIndex(i)}
                         >
-                          <NavIcon
-                            paths='<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>'
-                            size={15}
-                          />
-                          Edit
+                          <NavIcon icon={NAV_ICONS.edit} size={18} />
                         </button>
                         <button
                           type="button"
                           className="wbt"
+                          {...iconTip('Delete role')}
                           onClick={() => setDeleteRoleIndex(i)}
                         >
-                          <NavIcon
-                            paths='<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/>'
-                            size={15}
-                          />
-                          Delete
+                          <NavIcon icon={NAV_ICONS.delete} size={18} />
                         </button>
                       </td>
                     </tr>
@@ -165,14 +182,13 @@ export function WorkspacePage() {
                   <th>Name</th>
                   <th>Trade or work</th>
                   <th>Email</th>
-                  <th>Geofencing approval</th>
                   <th>Status</th>
                   <th>Actions</th>
                 </tr>
               </thead>
               <tbody>
-                {candidates.length ? (
-                  candidates.map((c) => (
+                {applicantPageRows.length ? (
+                  applicantPageRows.map((c) => (
                     <tr key={c.id}>
                       <td>{c.id}</td>
                       <td>{c.n}</td>
@@ -181,7 +197,6 @@ export function WorkspacePage() {
                         <div className="sub">{c.exp || '—'}</div>
                       </td>
                       <td style={{ overflowWrap: 'anywhere' }}>{c.em}</td>
-                      <td>{c.geo}</td>
                       <td>
                         <ApplicantStatusText status={applicantStatus(c)} />
                       </td>
@@ -189,31 +204,25 @@ export function WorkspacePage() {
                         <button
                           type="button"
                           className="wbt"
+                          {...iconTip('Edit applicant')}
                           onClick={() => setEditApplicantId(c.id)}
                         >
-                          <NavIcon
-                            paths='<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>'
-                            size={15}
-                          />
-                          Edit
+                          <NavIcon icon={NAV_ICONS.edit} size={18} />
                         </button>
                         <button
                           type="button"
                           className="wbt"
+                          {...iconTip('Delete applicant')}
                           onClick={() => setDeleteApplicantId(c.id)}
                         >
-                          <NavIcon
-                            paths='<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/>'
-                            size={15}
-                          />
-                          Delete
+                          <NavIcon icon={NAV_ICONS.delete} size={18} />
                         </button>
                       </td>
                     </tr>
                   ))
                 ) : (
                   <tr>
-                    <td colSpan={7} className="mu">
+                    <td colSpan={6} className="mu">
                       No applicants.
                     </td>
                   </tr>
@@ -222,6 +231,15 @@ export function WorkspacePage() {
             </table>
           )}
         </div>
+        {isApplicants ? (
+          <div className="applicants-pgr">
+            <ApplicantsPagination
+              page={safeApplicantPage}
+              totalPages={applicantTotalPages}
+              onPage={setApplicantPage}
+            />
+          </div>
+        ) : null}
       </div>
 
       <InviteModals
@@ -255,6 +273,6 @@ export function WorkspacePage() {
           onClose={() => setDeleteApplicantId(null)}
         />
       ) : null}
-    </>
+    </div>
   )
 }

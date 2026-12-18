@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react'
-import { NavIcon } from '../dashboard/NavIcon'
+import { iconTip } from '../../lib/iconTip'
+import { APP_ICONS, NavIcon } from '../dashboard/NavIcon'
 
 type FilterDropdownProps = {
   label: string
@@ -73,7 +74,7 @@ export function FilterDropdown({
           <button
             type="button"
             className="fx"
-            aria-label={`Clear ${label} filter`}
+            {...iconTip(`Clear ${label} filter`)}
             onClick={() => onChange([])}
           >
             ✕
@@ -82,19 +83,16 @@ export function FilterDropdown({
         <button
           type="button"
           className="fv"
-          aria-label={`Open ${label} filter`}
+          {...iconTip(`Open ${label} filter`)}
           onClick={() => onOpenChange(!open)}
         >
-          <NavIcon paths='<path d="M6 9l6 6 6-6"/>' size={16} />
+          <NavIcon icon={APP_ICONS.expandMore} size={16} />
         </button>
       </div>
       {open ? (
         <div className="fp" id={listId}>
           <div className="fsrch">
-            <NavIcon
-              paths='<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>'
-              size={18}
-            />
+            <NavIcon icon={APP_ICONS.search} size={18} />
             <input
               placeholder={`Search ${label.toLowerCase()}`}
               value={query}

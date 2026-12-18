@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react'
+import { FaPowerOff } from 'react-icons/fa'
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { DashboardProvider } from '../../context/DashboardContext'
 import { clearHrSession, getHrEmail } from '../../lib/hrSession'
 import { displayNameFromEmail } from '../../lib/candidates'
+import { iconTip } from '../../lib/iconTip'
 import { BargadBrand } from '../BargadBrand'
 import { NAV_ICONS, NavIcon } from './NavIcon'
 
@@ -43,11 +45,11 @@ export function DashboardLayout() {
           <button
             type="button"
             className="bgbtn"
-            aria-label={navOpen ? 'Close menu' : 'Open menu'}
+            {...iconTip(navOpen ? 'Close menu' : 'Open menu')}
             aria-expanded={navOpen}
             onClick={() => setNavOpen((o) => !o)}
           >
-            <NavIcon paths={navOpen ? NAV_ICONS.close : NAV_ICONS.menu} size={22} />
+            <NavIcon icon={navOpen ? NAV_ICONS.close : NAV_ICONS.menu} size={22} />
           </button>
           <BargadBrand compact className="lg" />
           <b>{mobileTitle(pathname)}</b>
@@ -67,11 +69,11 @@ export function DashboardLayout() {
             className={navClass}
             onClick={() => setNavOpen(false)}
           >
-            <NavIcon paths={NAV_ICONS.home} />
+            <NavIcon icon={NAV_ICONS.home} />
             Dashboard
           </NavLink>
           <NavLink to="/applicants" className={navClass} onClick={() => setNavOpen(false)}>
-            <NavIcon paths={NAV_ICONS.users} />
+            <NavIcon icon={NAV_ICONS.users} />
             Applicants
           </NavLink>
           <NavLink
@@ -81,16 +83,21 @@ export function DashboardLayout() {
             }
             onClick={() => setNavOpen(false)}
           >
-            <NavIcon paths={NAV_ICONS.gear} />
+            <NavIcon icon={NAV_ICONS.gear} />
             Agent workspace
           </NavLink>
           <div className="usr">
             <span className="av">
-              <NavIcon paths={NAV_ICONS.usr} size={20} />
+              <NavIcon icon={NAV_ICONS.usr} size={20} />
             </span>
             {displayName}
-            <button type="button" aria-label="Sign out" onClick={signOut}>
-              <NavIcon paths={NAV_ICONS.signOut} size={16} />
+            <button
+              type="button"
+              className="usr-out"
+              {...iconTip('Log out')}
+              onClick={signOut}
+            >
+              <FaPowerOff size={17} aria-hidden />
             </button>
           </div>
         </aside>

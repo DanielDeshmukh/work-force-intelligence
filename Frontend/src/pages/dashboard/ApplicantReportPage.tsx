@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { useParams } from 'react-router-dom'
-import { NavIcon } from '../../components/dashboard/NavIcon'
+import { APP_ICONS, NavIcon } from '../../components/dashboard/NavIcon'
 import { ReportRow } from '../../components/report/ReportRow'
 import { VerificationStatus } from '../../components/report/VerificationStatus'
 import {
@@ -75,10 +75,7 @@ export function ApplicantReportPage() {
       <div className="rep-top">
         <h1 className="pgt">Applicants Page</h1>
         <button type="button" className="dlb" onClick={() => window.print()}>
-          <NavIcon
-            paths='<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M12 11v6M9.5 14.5L12 17l2.5-2.5"/>'
-            size={28}
-          />
+          <NavIcon icon={APP_ICONS.download} size={28} />
           <span>Download</span>
         </button>
       </div>

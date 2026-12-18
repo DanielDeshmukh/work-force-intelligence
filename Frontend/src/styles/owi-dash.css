@@ -55,7 +55,10 @@ body:has(.owi-dash) {
 
 .owi-dash .sd .brand {
   display: flex;
-  padding: 8px 10px 14px;
+  justify-content: center;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 8px 16px;
   flex: 0 0 auto;
 }
 
@@ -74,9 +77,15 @@ body:has(.owi-dash) {
   filter: drop-shadow(0 1px 2px #0006);
 }
 
+.owi-dash .sd .brand .lg {
+  width: 100%;
+  justify-content: center;
+}
+
 .owi-dash .sd .brand .lg img {
-  height: 34px;
-  max-width: 220px;
+  height: 50px;
+  max-width: 100%;
+  width: auto;
 }
 
 .owi-dash .lg.compact img {
@@ -142,14 +151,36 @@ body:has(.owi-dash) {
   flex: none;
 }
 
-.owi-dash .sd .usr button {
+.owi-dash .sd .usr button.usr-out {
   margin-left: auto;
-  padding: 7px;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
   border: 1.5px solid #ffffff90;
   border-radius: 50%;
   width: 34px;
   height: 34px;
-  justify-content: center;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+  font-family: inherit;
+  line-height: 0;
+  transition: background 0.15s ease;
+}
+
+.owi-dash .sd .usr button.usr-out:hover {
+  background: #ffffff26;
+}
+
+.owi-dash .sd .usr button.usr-out:active {
+  background: #ffffff40;
+}
+
+.owi-dash .sd .usr button.usr-out svg {
+  display: block;
+  flex: none;
 }
 
 .owi-dash .dm {
@@ -203,7 +234,7 @@ body:has(.owi-dash) {
 
 .owi-dash .bn .sb {
   display: inline-flex;
-  gap: 8px;
+  gap: 6px;
   align-items: center;
   font-family: inherit;
   font-weight: 600;
@@ -211,24 +242,34 @@ body:has(.owi-dash) {
   border: 1px solid #ffffff90;
   color: #fff;
   border-radius: 99px;
-  padding: 9px 18px;
-  font-size: 14px;
+  padding: 5px 14px;
+  font-size: 13px;
+  line-height: 1.2;
+  min-height: 32px;
   cursor: pointer;
 }
 
 .owi-dash .bn .wb {
   display: inline-flex;
-  gap: 8px;
+  gap: 6px;
   align-items: center;
   font-family: inherit;
   font-weight: 600;
   border-radius: 99px;
-  padding: 9px 18px;
-  font-size: 14px;
+  padding: 5px 14px;
+  font-size: 13px;
+  line-height: 1.2;
+  min-height: 32px;
   cursor: pointer;
   background: #fff;
   color: var(--gd);
   border: 0;
+}
+
+.owi-dash .bn .sb svg,
+.owi-dash .bn .wb svg {
+  width: 16px;
+  height: 16px;
 }
 
 .owi-dash .sb {
@@ -309,6 +350,115 @@ body:has(.owi-dash) {
 
 .owi-dash .row.cr .card {
   margin: 0;
+}
+
+.owi-dash .row-charts-primary {
+  grid-template-columns: 1fr 1.1fr;
+}
+
+.owi-dash .row-charts-secondary {
+  grid-template-columns: 1.35fr 1fr;
+  align-items: stretch;
+}
+
+.owi-dash .card-attn {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.owi-dash .card-attn .atl {
+  flex: 1;
+  overflow: auto;
+  max-height: 340px;
+}
+
+.owi-dash .chart-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px 12px;
+  margin-bottom: 4px;
+}
+
+.owi-dash .chart-crumb {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px;
+  max-width: 100%;
+  justify-content: flex-end;
+}
+
+.owi-dash .chart-crumb button {
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--mu);
+  cursor: pointer;
+  padding: 2px 4px;
+  border-radius: 4px;
+}
+
+.owi-dash .chart-crumb button:hover {
+  color: var(--tx);
+  background: var(--sf);
+}
+
+.owi-dash .chart-crumb button.on {
+  color: var(--tx);
+  cursor: default;
+}
+
+.owi-dash .chart-crumb-sep {
+  color: var(--bd);
+  margin: 0 2px;
+}
+
+.owi-dash .chart-hint {
+  margin: 0 0 8px;
+  font-size: 12px;
+}
+
+.owi-dash .chart-tip {
+  background: var(--card);
+  border: 1px solid var(--bd);
+  border-radius: 12px;
+  padding: 10px 14px;
+  box-shadow: 0 8px 24px #17261d14;
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.owi-dash .chart-tip h4 {
+  margin: 0 0 4px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--mu);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.owi-dash .chart-tip p {
+  margin: 0;
+  color: var(--tx);
+}
+
+.owi-dash .chart-tip strong {
+  color: var(--g);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.owi-dash .chart-enroll {
+  margin-top: 4px;
+}
+
+.owi-dash .applicants-card--notop {
+  margin-top: 0;
 }
 
 .owi-dash .ch3 {
@@ -438,34 +588,34 @@ body:has(.owi-dash) {
 
 .owi-dash .dash-tbl-sc .wbt {
   display: inline-flex;
-  gap: 4px;
   align-items: center;
-  background: var(--card);
-  color: var(--tx);
-  border: 1px solid var(--bd);
-  border-radius: 99px;
-  padding: 3px 10px;
+  justify-content: center;
+  background: transparent;
+  color: var(--mu);
+  border: none;
+  border-radius: 50%;
+  padding: 0;
+  width: 28px;
   height: 28px;
-  font: inherit;
-  font-size: 12px;
-  font-weight: 600;
+  min-width: 28px;
   cursor: pointer;
-  margin-right: 6px;
+  margin-right: 14px;
   box-sizing: border-box;
-  line-height: 1;
-}
-
-.owi-dash .dash-tbl-sc .wbt:hover {
-  background: var(--sf);
+  line-height: 0;
 }
 
 .owi-dash .dash-tbl-sc .wbt:last-child {
   margin-right: 0;
 }
 
+.owi-dash .dash-tbl-sc .wbt:hover {
+  color: var(--tx);
+  background: var(--sf);
+}
+
 .owi-dash .dash-tbl-sc .wbt svg {
-  width: 13px;
-  height: 13px;
+  width: 18px;
+  height: 18px;
 }
 
 .owi-dash table {
@@ -550,21 +700,43 @@ body:has(.owi-dash) {
 }
 
 /* Applicants list: fill viewport, 10 rows, no page scroll */
-.owi-dash .dm:has(.applicants-page) {
+.owi-dash .dm:has(.applicants-page),
+.owi-dash .dm:has(.workspace-applicants-page) {
   display: flex;
   flex-direction: column;
   overflow: hidden;
   padding-bottom: 48px;
 }
 
-.owi-dash .applicants-page {
+.owi-dash .applicants-page,
+.owi-dash .workspace-applicants-page {
   flex: 1;
   min-height: 0;
   display: flex;
   flex-direction: column;
   --ap-rows: 10;
-  --ap-chrome: 292px;
+  --ap-chrome: 238px;
   --ap-row-h: max(34px, calc((100dvh - var(--ap-chrome)) / var(--ap-rows)));
+}
+
+.owi-dash .workspace-applicants-page {
+  --ap-chrome: 322px;
+}
+
+.owi-dash .workspace-applicants-page .wtabs {
+  flex: none;
+}
+
+.owi-dash .workspace-applicants-page .wcard.applicants-card {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 0;
+}
+
+.owi-dash .workspace-applicants-page .wch {
+  flex: none;
 }
 
 .owi-dash .applicants-page .pgt {
@@ -622,12 +794,18 @@ body:has(.owi-dash) {
 }
 
 @media (max-width: 700px) {
-  .owi-dash .dm:has(.applicants-page) {
+  .owi-dash .dm:has(.applicants-page),
+  .owi-dash .dm:has(.workspace-applicants-page) {
     overflow-y: auto;
   }
 
-  .owi-dash .applicants-page {
+  .owi-dash .applicants-page,
+  .owi-dash .workspace-applicants-page {
     --ap-chrome: 300px;
+  }
+
+  .owi-dash .workspace-applicants-page {
+    --ap-chrome: 360px;
   }
 
   .owi-dash .applicants-fit tbody tr td {
@@ -1375,8 +1553,8 @@ body:has(.owi-dash) {
   }
 
   .owi-dash .sd .brand .lg img {
-    height: 32px;
-    max-width: 120px;
+    height: 44px;
+    max-width: 100%;
   }
 
   .owi-dash .sd > a {
