@@ -1,19 +1,6 @@
 {
-  "rewrites": [
-    { "source": "/screening/:token/:step", "destination": "/screening.html" },
-    { "source": "/screening/:token", "destination": "/screening.html" },
-    { "source": "/login", "destination": "/index.html" },
-    { "source": "/register", "destination": "/index.html" },
-    { "source": "/dashboard", "destination": "/index.html" },
-    { "source": "/dashboard/:page", "destination": "/index.html" },
-    { "source": "/dashboard/:page/:action", "destination": "/index.html" },
-    { "source": "/applicants", "destination": "/index.html" },
-    { "source": "/applicants/:id", "destination": "/index.html" },
-    { "source": "/employees", "destination": "/index.html" },
-    { "source": "/employees/:id", "destination": "/index.html" },
-    { "source": "/workspace", "destination": "/index.html" },
-    { "source": "/workspace/:tab", "destination": "/index.html" },
-    { "source": "/workspace/:tab/:action", "destination": "/index.html" },
-    { "source": "/cv", "destination": "/index.html" }
-  ]
+  "installCommand": "npm ci --prefix Frontend",
+  "buildCommand": "npm run build --prefix Frontend",
+  "outputDirectory": "Frontend/dist",
+  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
 }
