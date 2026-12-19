@@ -1,0 +1,103 @@
+.owi-tooltip {
+  --tip-dur: 0.26s;
+  --tip-ease: ease-in-out;
+
+  position: fixed;
+  z-index: 25000;
+  pointer-events: none;
+  left: 0;
+  top: 0;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, 0) scale(0.9);
+  transform-origin: center bottom;
+  transition:
+    opacity var(--tip-dur) var(--tip-ease),
+    transform var(--tip-dur) var(--tip-ease),
+    visibility 0s linear var(--tip-dur);
+}
+
+.owi-tooltip.placement-above {
+  transform: translate(-50%, calc(-100% - 2px)) scale(0.9);
+  transform-origin: center bottom;
+}
+
+.owi-tooltip.placement-below {
+  transform: translate(-50%, 2px) scale(0.9);
+  transform-origin: center top;
+}
+
+.owi-tooltip.on {
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity var(--tip-dur) var(--tip-ease),
+    transform var(--tip-dur) var(--tip-ease),
+    visibility 0s linear 0s;
+}
+
+.owi-tooltip.placement-above.on {
+  transform: translate(-50%, calc(-100% - 8px)) scale(1);
+}
+
+.owi-tooltip.placement-below.on {
+  transform: translate(-50%, 8px) scale(1);
+}
+
+.owi-tooltip-inner {
+  position: relative;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: #fff;
+  color: #111;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  max-width: min(300px, calc(100vw - 24px));
+  overflow: hidden;
+  text-overflow: ellipsis;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  box-shadow:
+    0 4px 6px rgba(0, 0, 0, 0.04),
+    0 12px 28px rgba(0, 0, 0, 0.12);
+  font-family: var(--owi-font, system-ui, sans-serif);
+}
+
+.owi-tooltip-caret {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  left: calc(50% + var(--arrow-shift, 0px));
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  transform: translateX(-50%) rotate(45deg) scale(0.6);
+  transform-origin: center center;
+  box-sizing: border-box;
+  opacity: 0;
+  transition:
+    opacity var(--tip-dur) var(--tip-ease),
+    transform var(--tip-dur) var(--tip-ease);
+}
+
+.owi-tooltip.on .owi-tooltip-caret {
+  opacity: 1;
+  transform: translateX(-50%) rotate(45deg) scale(1);
+}
+
+.owi-tooltip.placement-above .owi-tooltip-caret {
+  bottom: -5px;
+  border-top-color: transparent;
+  border-left-color: transparent;
+  box-shadow: 3px 3px 8px rgba(0, 0, 0, 0.08);
+  transform-origin: center top;
+}
+
+.owi-tooltip.placement-below .owi-tooltip-caret {
+  top: -5px;
+  border-bottom-color: transparent;
+  border-right-color: transparent;
+  box-shadow: -2px -2px 6px rgba(0, 0, 0, 0.06);
+  transform-origin: center bottom;
+}

@@ -1,6 +1,0 @@
-{
-  "rewrites": [
-    { "source": "/screening/**", "destination": "/screening.html" },
-    { "source": "**", "destination": "/index.html" }
-  ]
-}

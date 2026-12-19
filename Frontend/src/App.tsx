@@ -1,4 +1,5 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
+import { TooltipLayer } from './components/TooltipLayer'
 import { GuestOnly } from './components/routing/GuestOnly'
 import { RequireAuth } from './components/routing/RequireAuth'
 import { DashboardLayout } from './components/dashboard/DashboardLayout'
@@ -17,6 +18,7 @@ function RootRedirect() {
 export default function App() {
   return (
     <BrowserRouter>
+      <TooltipLayer />
       <Routes>
         <Route path="/" element={<RootRedirect />} />
         <Route element={<GuestOnly />}>

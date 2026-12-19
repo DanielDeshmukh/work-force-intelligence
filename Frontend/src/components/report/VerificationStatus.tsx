@@ -1,7 +1,8 @@
-import type { IconType } from 'react-icons'
+import type { LucideIcon } from 'lucide-react'
+import { iconTip } from '../../lib/iconTip'
 import { APP_ICONS, NavIcon } from '../dashboard/NavIcon'
 
-const ICONS: Record<string, { slug: string; icon: IconType }> = {
+const ICONS: Record<string, { slug: string; icon: LucideIcon }> = {
   Verified: { slug: 'ok', icon: APP_ICONS.verified },
   'Not Verified': { slug: 'bad', icon: APP_ICONS.notVerified },
   Pending: { slug: 'wait', icon: APP_ICONS.pending },
@@ -15,7 +16,7 @@ type VerificationStatusProps = {
 export function VerificationStatus({ value }: VerificationStatusProps) {
   const meta = ICONS[value] ?? ICONS.Pending
   return (
-    <span className={`vi vi-${meta.slug}`} title={value} aria-label={value}>
+    <span className={`vi vi-${meta.slug}`} {...iconTip(value)}>
       <NavIcon icon={meta.icon} size={22} />
     </span>
   )

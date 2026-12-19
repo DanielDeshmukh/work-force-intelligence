@@ -1,4 +1,4 @@
-/** Native browser tooltip + accessible name for icon-only controls */
+/** Floating tooltip — white card, caret toward anchor (see TooltipLayer) */
 export function iconTip(label: string) {
-  return { title: label, 'aria-label': label } as const
+  return { 'data-tip': label, 'aria-label': label } as const
 }
